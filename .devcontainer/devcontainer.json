@@ -1,0 +1,82 @@
+{
+  "name": "Intel Platform — Data Lake Prototype",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    }
+  },
+
+  // Forward all service ports so they are accessible from the browser
+  "forwardPorts": [8000, 8001, 9000, 9001, 9092, 9644, 11434],
+  "portsAttributes": {
+    "8000": {
+      "label": "Dashboard (FastAPI)",
+      "onAutoForward": "openBrowser"
+    },
+    "8001": {
+      "label": "ML Service",
+      "onAutoForward": "silent"
+    },
+    "9000": {
+      "label": "MinIO S3 API",
+      "onAutoForward": "silent"
+    },
+    "9001": {
+      "label": "MinIO Console",
+      "onAutoForward": "notify"
+    },
+    "9092": {
+      "label": "Redpanda (Kafka)",
+      "onAutoForward": "silent"
+    },
+    "9644": {
+      "label": "Redpanda Admin",
+      "onAutoForward": "silent"
+    },
+    "11434": {
+      "label": "Mock LLM",
+      "onAutoForward": "silent"
+    }
+  },
+
+  // Automatically start the full stack when the Codespace opens
+  "postStartCommand": "docker compose up --build -d && echo '\n✅ Intel Platform is starting up...\n   Dashboard → http://localhost:8000\n   MinIO     → http://localhost:9001  (admin/minioadmin)\n   API docs  → http://localhost:8000/docs\n'",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylance",
+        "ms-azuretools.vscode-docker",
+        "rangav.vscode-thunder-client",
+        "mtxr.sqltools",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.formatOnSave": true,
+        "python.defaultInterpreterPath": "/usr/local/bin/python3.11",
+        "docker.showStartPage": false
+      }
+    }
+  },
+
+  "remoteEnv": {
+    "KAFKA_BOOTSTRAP": "kafka:9092",
+    "MINIO_ENDPOINT":  "http://minio:9000",
+    "MINIO_ACCESS_KEY":"minioadmin",
+    "MINIO_SECRET_KEY":"minioadmin",
+    "ML_SERVICE_URL":  "http://ml-service:8001",
+    "OLLAMA_BASE_URL": "http://ollama:11434"
+  },
+
+  "containerEnv": {
+    "COMPOSE_PROJECT_NAME": "intel-platform"
+  }
+}
