@@ -1,9 +1,16 @@
-# Intel Platform — Local Prototype
+# Intel Platform — Data Lake Prototype
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/kumarkadamilink/intel-platform)
+
+> **Quickest path**: Push to GitHub → click the badge above → dashboard opens automatically in ~3 minutes. Nothing to install locally.
 
 ## Project structure
 
 ```
 intel-platform/
+├── .devcontainer/
+│   ├── devcontainer.json   ← Codespaces config
+│   └── CODESPACES.md       ← detailed Codespaces guide
 ├── docker-compose.yml
 └── services/
     ├── producer/
